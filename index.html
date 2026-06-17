@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div id="app">
 
   <!-- Header -->
@@ -24,45 +23,33 @@
       <div class="logo">⚡ MCX Journal</div>
       <div class="header-sub" id="hdr-sub">Loading...</div>
     </div>
-    <button class="export-btn" onclick="exportSheet()">↓ Export</button>
+    <div class="header-right">
+      <div class="sync-status" id="sync-status" title="Sync status">🔄</div>
+      <button class="export-btn" onclick="exportSheet()">↓ Export</button>
+    </div>
   </header>
 
   <!-- Tab Bar -->
   <nav class="tabbar">
-    <button class="tab active" onclick="sw('log',this)" data-tab="log">
-      <span class="tab-icon">✏️</span><span class="tab-label">Log</span>
-    </button>
-    <button class="tab" onclick="sw('checklist',this)" data-tab="checklist">
-      <span class="tab-icon">☑️</span><span class="tab-label">Prep</span>
-    </button>
-    <button class="tab" onclick="sw('history',this)" data-tab="history">
-      <span class="tab-icon">📋</span><span class="tab-label">History</span>
-    </button>
-    <button class="tab" onclick="sw('chart',this)" data-tab="chart">
-      <span class="tab-icon">📈</span><span class="tab-label">Chart</span>
-    </button>
-    <button class="tab" onclick="sw('stats',this)" data-tab="stats">
-      <span class="tab-icon">📊</span><span class="tab-label">Stats</span>
-    </button>
-    <button class="tab" onclick="sw('cpr',this)" data-tab="cpr">
-      <span class="tab-icon">🔢</span><span class="tab-label">CPR</span>
-    </button>
-    <button class="tab" onclick="sw('ai',this)" data-tab="ai">
-      <span class="tab-icon">🤖</span><span class="tab-label">AI</span>
-    </button>
+    <button class="tab active" onclick="sw('log',this)" data-tab="log"><span class="tab-icon">✏️</span><span class="tab-label">Log</span></button>
+    <button class="tab" onclick="sw('checklist',this)" data-tab="checklist"><span class="tab-icon">☑️</span><span class="tab-label">Prep</span></button>
+    <button class="tab" onclick="sw('history',this)" data-tab="history"><span class="tab-icon">📋</span><span class="tab-label">History</span></button>
+    <button class="tab" onclick="sw('chart',this)" data-tab="chart"><span class="tab-icon">📈</span><span class="tab-label">Chart</span></button>
+    <button class="tab" onclick="sw('stats',this)" data-tab="stats"><span class="tab-icon">📊</span><span class="tab-label">Stats</span></button>
+    <button class="tab" onclick="sw('cpr',this)" data-tab="cpr"><span class="tab-icon">🔢</span><span class="tab-label">CPR</span></button>
+    <button class="tab" onclick="sw('ai',this)" data-tab="ai"><span class="tab-icon">🤖</span><span class="tab-label">AI</span></button>
   </nav>
 
-  <!-- Main Content -->
+  <!-- Main -->
   <main class="main">
 
-    <!-- LOG TRADE -->
+    <!-- LOG -->
     <section id="panel-log" class="panel active">
       <div class="quick-bar">
         <button class="qbtn buy-btn" onclick="setDir('BUY')">▲ BUY</button>
         <button class="qbtn sell-btn" onclick="setDir('SELL')">▼ SELL</button>
         <span class="quick-label">Quick direction</span>
       </div>
-
       <div class="form-grid">
         <div class="form-col">
           <div class="section-title">Trade details</div>
@@ -71,19 +58,11 @@
             <div class="field"><label>Time (IST)</label><input type="time" id="t-time"></div>
           </div>
           <div class="form-row-2">
-            <div class="field">
-              <label>Direction</label>
-              <select id="t-dir">
-                <option value="BUY">BUY (Long)</option>
-                <option value="SELL">SELL (Short)</option>
-              </select>
+            <div class="field"><label>Direction</label>
+              <select id="t-dir"><option value="BUY">BUY (Long)</option><option value="SELL">SELL (Short)</option></select>
             </div>
-            <div class="field">
-              <label>Lot type</label>
-              <select id="t-lot">
-                <option value="Mini">Mini (10 bbl)</option>
-                <option value="Standard">Standard (100 bbl)</option>
-              </select>
+            <div class="field"><label>Lot type</label>
+              <select id="t-lot"><option value="Mini">Mini (10 bbl)</option><option value="Standard">Standard (100 bbl)</option></select>
             </div>
           </div>
           <div class="field"><label>Number of lots</label><input type="number" id="t-lots" value="1" min="1"></div>
@@ -94,103 +73,68 @@
           </div>
           <div class="form-row-2">
             <div class="field"><label>Exit price (₹)</label><input type="number" id="t-exit" placeholder="Leave blank if open"></div>
-            <div class="field">
-              <label>Exit reason</label>
+            <div class="field"><label>Exit reason</label>
               <select id="t-xr">
                 <option value="">— Select —</option>
-                <option>Target hit</option>
-                <option>Stop loss hit</option>
-                <option>Manual exit - profit</option>
-                <option>Manual exit - loss</option>
-                <option>Time-based exit</option>
-                <option>Exited before EIA report</option>
+                <option>Target hit</option><option>Stop loss hit</option>
+                <option>Manual exit - profit</option><option>Manual exit - loss</option>
+                <option>Time-based exit</option><option>Exited before EIA report</option>
               </select>
             </div>
           </div>
           <div class="pnl-preview" id="pnl-preview"></div>
         </div>
-
         <div class="form-col">
           <div class="section-title">Strategy context</div>
-          <div class="field">
-            <label>CPR position at entry</label>
+          <div class="field"><label>CPR position</label>
             <select id="t-cpr">
-              <option>Above CPR (bullish bias)</option>
-              <option>Below CPR (bearish bias)</option>
-              <option>Inside CPR (wait/choppy)</option>
-              <option>CPR Breakout</option>
-              <option>CPR Rejection/Reversal</option>
+              <option>Above CPR (bullish bias)</option><option>Below CPR (bearish bias)</option>
+              <option>Inside CPR (wait/choppy)</option><option>CPR Breakout</option><option>CPR Rejection/Reversal</option>
             </select>
           </div>
-          <div class="field">
-            <label>MA signal</label>
+          <div class="field"><label>MA signal</label>
             <select id="t-ma">
-              <option>9 EMA cross above 21 EMA</option>
-              <option>9 EMA cross below 21 EMA</option>
-              <option>Price above 50 EMA</option>
-              <option>Price below 50 EMA</option>
-              <option>EMA pullback bounce</option>
-              <option>No clear MA signal</option>
+              <option>9 EMA cross above 21 EMA</option><option>9 EMA cross below 21 EMA</option>
+              <option>Price above 50 EMA</option><option>Price below 50 EMA</option>
+              <option>EMA pullback bounce</option><option>No clear MA signal</option>
             </select>
           </div>
           <div class="form-row-2">
-            <div class="field">
-              <label>Market type</label>
-              <select id="t-mkt">
-                <option>Trending</option>
-                <option>Sideways</option>
-                <option>Volatile</option>
-              </select>
+            <div class="field"><label>Market type</label>
+              <select id="t-mkt"><option>Trending</option><option>Sideways</option><option>Volatile</option></select>
             </div>
-            <div class="field">
-              <label>Emotion at entry</label>
+            <div class="field"><label>Emotion</label>
               <select id="t-emo">
-                <option>Calm / Disciplined</option>
-                <option>FOMO</option>
-                <option>Revenge trade</option>
-                <option>Overconfident</option>
-                <option>Hesitant</option>
+                <option>Calm / Disciplined</option><option>FOMO</option><option>Revenge trade</option>
+                <option>Overconfident</option><option>Hesitant</option>
               </select>
             </div>
           </div>
           <div class="form-row-2">
-            <div class="field">
-              <label>Overnight NYMEX</label>
+            <div class="field"><label>NYMEX overnight</label>
               <select id="t-nymex">
-                <option>Slightly up (+0.5 to +1%)</option>
-                <option>Strongly up (&gt;+1%)</option>
-                <option>Slightly down (-0.5 to -1%)</option>
-                <option>Strongly down (&gt;-1%)</option>
-                <option>Flat</option>
+                <option>Slightly up (+0.5 to +1%)</option><option>Strongly up (&gt;+1%)</option>
+                <option>Slightly down (-0.5 to -1%)</option><option>Strongly down (&gt;-1%)</option><option>Flat</option>
               </select>
             </div>
-            <div class="field">
-              <label>USD/INR trend</label>
-              <select id="t-usdinr">
-                <option>Rupee weakening</option>
-                <option>Rupee strengthening</option>
-                <option>Flat</option>
-              </select>
+            <div class="field"><label>USD/INR</label>
+              <select id="t-usdinr"><option>Rupee weakening</option><option>Rupee strengthening</option><option>Flat</option></select>
             </div>
           </div>
-          <div class="field"><label>Notes / observations</label><textarea id="t-notes" placeholder="What did you see on the chart? Any context..."></textarea></div>
-          <div class="field"><label>Your remarks</label><textarea id="t-remarks" placeholder="Lessons learnt, what you did well, what to improve..."></textarea></div>
-
-          <div class="upload-area" onclick="document.getElementById('t-img').click()">
-            📸 Tap to attach chart screenshot
-          </div>
+          <div class="field"><label>Notes</label><textarea id="t-notes" placeholder="What did you see on the chart?"></textarea></div>
+          <div class="field"><label>Your remarks</label><textarea id="t-remarks" placeholder="Lessons learnt, what to improve..."></textarea></div>
+          <div class="upload-area" onclick="document.getElementById('t-img').click()">📸 Attach chart screenshot (optional)</div>
           <input type="file" id="t-img" accept="image/*" style="display:none" onchange="previewImg(event)">
           <div id="img-preview"></div>
         </div>
       </div>
-
       <button class="save-btn" onclick="saveTrade()">💾 Save Trade</button>
     </section>
 
-    <!-- PRE-MARKET CHECKLIST -->
+    <!-- CHECKLIST -->
     <section id="panel-checklist" class="panel">
       <div class="section-title">Pre-market checklist</div>
-      <p class="section-sub">Complete all items before placing any trade today</p>
+      <p class="section-sub">Complete before placing any trade today</p>
       <div id="checklist-items" class="checklist"></div>
       <div class="check-footer">
         <div id="check-score" class="check-score"></div>
@@ -210,36 +154,25 @@
         <div class="field"><label>Max trades today</label><input type="number" id="plan-max" value="3" min="1"></div>
         <div class="field"><label>Max loss today (₹)</label><input type="number" id="plan-maxloss" placeholder="2000"></div>
       </div>
-      <div class="field"><label>Notes for today</label><textarea id="plan-notes" placeholder="EIA today? OPEC news? NYMEX gap up/down?"></textarea></div>
+      <div class="field"><label>Notes for today</label><textarea id="plan-notes" placeholder="EIA today? OPEC news? NYMEX gap?"></textarea></div>
       <button class="save-btn" onclick="savePlan()">💾 Save Plan</button>
     </section>
 
     <!-- HISTORY -->
     <section id="panel-history" class="panel">
       <div class="filter-bar">
-        <select id="f-dir" onchange="renderHistory()">
-          <option value="">All directions</option>
-          <option value="BUY">BUY</option>
-          <option value="SELL">SELL</option>
-        </select>
-        <select id="f-res" onchange="renderHistory()">
-          <option value="">All results</option>
-          <option value="WIN">Wins</option>
-          <option value="LOSS">Losses</option>
-          <option value="OPEN">Open</option>
-        </select>
+        <select id="f-dir" onchange="renderHistory()"><option value="">All</option><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
+        <select id="f-res" onchange="renderHistory()"><option value="">All results</option><option value="WIN">Wins</option><option value="LOSS">Losses</option><option value="OPEN">Open</option></select>
         <input type="month" id="f-mon" onchange="renderHistory()">
         <button class="small-btn" onclick="clearF()">Clear</button>
       </div>
       <div id="f-count" class="f-count"></div>
       <div class="trades-table-wrap">
         <table class="trades-table">
-          <thead>
-            <tr>
-              <th>Date</th><th>Dir</th><th>Entry</th><th>Exit</th>
-              <th>P&L (₹)</th><th>Result</th><th>CPR / MA</th><th>Remarks</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>Date</th><th>Dir</th><th>Entry</th><th>Exit</th>
+            <th>P&L (₹)</th><th>Result</th><th>CPR / MA</th><th>Remarks</th>
+          </tr></thead>
           <tbody id="trade-list"></tbody>
         </table>
       </div>
@@ -248,14 +181,8 @@
     <!-- CHART -->
     <section id="panel-chart" class="panel">
       <div class="metrics-grid" id="chart-metrics"></div>
-      <div class="chart-card">
-        <div class="chart-title">Cumulative P&L curve</div>
-        <canvas id="pnl-chart" height="200"></canvas>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">Wins & losses by day of week</div>
-        <canvas id="dow-chart" height="160"></canvas>
-      </div>
+      <div class="chart-card"><div class="chart-title">Cumulative P&L curve</div><canvas id="pnl-chart" height="200"></canvas></div>
+      <div class="chart-card"><div class="chart-title">Wins & losses by day of week</div><canvas id="dow-chart" height="160"></canvas></div>
       <div class="chart-card">
         <div class="chart-title">Trade streak (most recent first)</div>
         <div class="streak" id="streak-dots"></div>
@@ -283,10 +210,10 @@
       </div>
     </section>
 
-    <!-- CPR CALCULATOR -->
+    <!-- CPR -->
     <section id="panel-cpr" class="panel">
       <div class="section-title">CPR Calculator</div>
-      <p class="section-sub">Enter yesterday's High, Low and Close to get today's levels</p>
+      <p class="section-sub">Enter yesterday's High, Low and Close</p>
       <div class="form-row-3">
         <div class="field"><label>Previous High (₹)</label><input type="number" id="ch" placeholder="6520"></div>
         <div class="field"><label>Previous Low (₹)</label><input type="number" id="cl" placeholder="6430"></div>
@@ -307,7 +234,7 @@
       </div>
     </section>
 
-    <!-- AI MENTOR -->
+    <!-- AI -->
     <section id="panel-ai" class="panel">
       <div class="section-title">AI Trading Mentor</div>
       <p class="section-sub">Ask anything about your trades, CPR setups, MA signals or risk management</p>
@@ -321,7 +248,7 @@
         <button class="qp-btn" onclick="qp('How do I manage risk on MCX Crude Mini with ₹50,000 capital?')">Risk management</button>
         <button class="qp-btn" onclick="qp('Explain CPR width to know if today is trending or sideways on MCX Crude')">CPR width guide</button>
         <button class="qp-btn" onclick="qp('Which times of day are best and worst to trade MCX Crude Oil intraday?')">Best trading times</button>
-        <button class="qp-btn" onclick="qp('How does USD/INR movement affect my MCX Crude trade and should I track it daily?')">USD/INR impact</button>
+        <button class="qp-btn" onclick="qp('How does USD/INR movement affect my MCX Crude trade?')">USD/INR impact</button>
       </div>
     </section>
 
@@ -329,7 +256,7 @@
 
   <!-- Install Banner -->
   <div class="install-banner" id="install-banner" style="display:none">
-    <span>📲 Install as app for quick access</span>
+    <span>📲 Install as app for quick access anywhere</span>
     <button onclick="installApp()">Install</button>
     <button onclick="document.getElementById('install-banner').style.display='none'">✕</button>
   </div>
@@ -338,6 +265,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
